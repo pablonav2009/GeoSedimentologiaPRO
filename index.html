@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GeoSedimentología Pro: Suite Universal de Análisis y Campo</title>
+    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f172a">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
@@ -2465,5 +2468,224 @@
             updateDashboardStats();
         });
     </script>
+    <!-- ==================== BLOQUEO POR CORREO AUTORIZADO - GEOSEDIMENTOLOGÍA PRO ==================== -->
+<div id="geosed-auth-gate" class="no-print" style="position:fixed;inset:0;z-index:80;background:#0f172a;color:#f8fafc;display:none;align-items:center;justify-content:center;padding:20px;font-family:'Inter',system-ui,sans-serif;overflow-y:auto;">
+  <div style="max-width:420px;width:100%;background:#1e293b;border:1px solid #334155;border-radius:20px;padding:30px 26px;text-align:center;box-shadow:0 25px 50px -12px rgba(0,0,0,0.6);">
+    <div style="width:54px;height:54px;margin:0 auto 14px;border-radius:16px;background:rgba(16,185,129,0.18);border:1px solid rgba(52,211,153,0.4);display:flex;align-items:center;justify-content:center;color:#34d399;">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+      </svg>
+    </div>
+    <div style="font-size:11px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#34d399;margin-bottom:6px;">
+      Acceso Restringido • Geología
+    </div>
+    <h2 style="font-size:22px;font-weight:800;margin:0 0 8px;color:#ffffff;">
+      GeoSedimentología Pro
+    </h2>
+    <p style="font-size:13px;line-height:1.5;color:#cbd5e1;margin:0 0 20px;">
+      Esta aplicación es de uso privado. Ingresá con tu correo previamente invitado y autorizado por el administrador.
+    </p>
+
+    <button type="button" id="geosed-login-btn" style="width:100%;padding:13px 18px;border-radius:12px;border:none;background:#059669;color:#ffffff;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 10px 15px -3px rgba(5,150,105,0.35);">
+      Ingresar con mi correo autorizado
+    </button>
+
+    <p id="geosed-auth-status" style="display:none;font-size:12px;color:#fbbf24;margin:12px 0 0;line-height:1.45;"></p>
+
+    <!-- Separador y botón desplegable de solicitud -->
+    <div style="margin-top:18px;padding-top:16px;border-top:1px solid #334155;">
+      <button type="button" id="geosed-toggle-request" style="background:none;border:none;color:#94a3b8;font-size:12px;font-weight:600;cursor:pointer;text-decoration:underline;">
+        ¿No tenés acceso? Solicitar invitación
+      </button>
+
+      <div id="geosed-request-box" style="display:none;margin-top:14px;text-align:left;background:#0f172a;border:1px solid #334155;border-radius:14px;padding:14px;">
+        <!-- Formulario Netlify Forms -->
+        <form id="geosed-invite-form" name="solicitud-acceso-geosedimentologia" method="POST" data-netlify="true">
+          <input type="hidden" name="form-name" value="solicitud-acceso-geosedimentologia" />
+          <label style="display:block;font-size:11px;color:#94a3b8;margin-bottom:4px;">Nombre y apellido</label>
+          <input type="text" name="nombre" required placeholder="Ej: Juan Pérez" style="width:100%;box-sizing:border-box;padding:9px 11px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#f8fafc;font-size:13px;margin-bottom:10px;outline:none;" />
+
+          <label style="display:block;font-size:11px;color:#94a3b8;margin-bottom:4px;">Correo electrónico a habilitar</label>
+          <input type="email" name="correo" required placeholder="tu.correo@gmail.com" style="width:100%;box-sizing:border-box;padding:9px 11px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#f8fafc;font-size:13px;margin-bottom:12px;outline:none;" />
+
+          <button type="submit" id="geosed-request-submit" style="width:100%;padding:10px;border-radius:8px;border:none;background:#0284c7;color:#ffffff;font-size:13px;font-weight:700;cursor:pointer;">
+            Enviar solicitud
+          </button>
+        </form>
+
+        <p id="geosed-request-msg" style="display:none;font-size:12px;color:#34d399;margin:10px 0 0;text-align:center;line-height:1.4;"></p>
+
+        <!-- Botón directo a WhatsApp -->
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid #1e293b;text-align:center;">
+          <a id="geosed-wa-btn" href="https://wa.me/5492996582023?text=Hola%2C%20solicito%20invitaci%C3%B3n%20para%20ingresar%20a%20GeoSedimentolog%C3%ADa%20Pro.%20Mi%20correo%20es%3A%20" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;box-sizing:border-box;padding:9px 12px;border-radius:8px;background:#15803d;color:#ffffff;font-size:12px;font-weight:700;text-decoration:none;">
+            Pedir acceso rápido por WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const gate = document.getElementById('geosed-auth-gate');
+  const loginBtn = document.getElementById('geosed-login-btn');
+  const statusEl = document.getElementById('geosed-auth-status');
+  const toggleReqBtn = document.getElementById('geosed-toggle-request');
+  const reqBox = document.getElementById('geosed-request-box');
+  const reqForm = document.getElementById('geosed-invite-form');
+  const reqMsg = document.getElementById('geosed-request-msg');
+  const reqSubmit = document.getElementById('geosed-request-submit');
+
+  if (window.location.protocol === 'file:') return;
+
+  function hasToken() {
+    return /(invite_token|recovery_token|confirmation_token|email_change_token)=/i.test(window.location.hash || '');
+  }
+
+  function showGate(msg) {
+    if (statusEl) {
+      statusEl.textContent = msg || '';
+      statusEl.style.display = msg ? 'block' : 'none';
+    }
+    if (gate) {
+      gate.style.display = 'flex';
+      gate.style.pointerEvents = 'auto';
+    }
+    const badge = document.getElementById('geosed-user-badge');
+    if (badge) badge.remove();
+  }
+
+  function hideGate() {
+    if (statusEl) {
+      statusEl.textContent = '';
+      statusEl.style.display = 'none';
+    }
+    if (gate) {
+      gate.style.display = 'none';
+      gate.style.pointerEvents = 'none';
+    }
+  }
+
+  function mountBadge(user) {
+    if (document.getElementById('geosed-user-badge')) return;
+    const badge = document.createElement('div');
+    badge.id = 'geosed-user-badge';
+    badge.className = 'no-print';
+    badge.style.cssText = 'position:fixed;bottom:12px;left:12px;z-index:45;display:flex;align-items:center;gap:8px;background:rgba(15,23,42,0.92);border:1px solid #334155;border-radius:999px;padding:5px 10px;font-family:system-ui,sans-serif;font-size:11px;color:#cbd5e1;backdrop-filter:blur(6px);box-shadow:0 4px 12px rgba(0,0,0,0.35);';
+
+    const emailSpan = document.createElement('span');
+    emailSpan.style.cssText = 'max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;';
+    emailSpan.textContent = user && user.email ? user.email : '';
+
+    const logoutBtn = document.createElement('button');
+    logoutBtn.type = 'button';
+    logoutBtn.textContent = 'Salir';
+    logoutBtn.style.cssText = 'background:#9f1239;color:#fff;border:none;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700;cursor:pointer;';
+    logoutBtn.addEventListener('click', function () {
+      if (window.netlifyIdentity) window.netlifyIdentity.logout();
+    });
+
+    badge.appendChild(emailSpan);
+    badge.appendChild(logoutBtn);
+    document.body.appendChild(badge);
+  }
+
+  if (toggleReqBtn && reqBox) {
+    toggleReqBtn.addEventListener('click', function () {
+      reqBox.style.display = reqBox.style.display === 'block' ? 'none' : 'block';
+    });
+  }
+
+  if (reqForm) {
+    reqForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (reqSubmit) {
+        reqSubmit.disabled = true;
+        reqSubmit.textContent = 'Enviando...';
+      }
+      fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(reqForm)).toString()
+      })
+        .then(function () {
+          reqForm.reset();
+          if (reqMsg) {
+            reqMsg.style.color = '#34d399';
+            reqMsg.textContent = '¡Solicitud enviada! Cuando el administrador te habilite recibirás el correo de invitación.';
+            reqMsg.style.display = 'block';
+          }
+        })
+        .catch(function () {
+          if (reqMsg) {
+            reqMsg.style.color = '#fbbf24';
+            reqMsg.textContent = 'No se pudo enviar el formulario. Probá pedir acceso por WhatsApp.';
+            reqMsg.style.display = 'block';
+          }
+        })
+        .finally(function () {
+          if (reqSubmit) {
+            reqSubmit.disabled = false;
+            reqSubmit.textContent = 'Enviar solicitud';
+          }
+        });
+    });
+  }
+
+  if (loginBtn) {
+    loginBtn.addEventListener('click', function () {
+      if (window.netlifyIdentity) {
+        window.netlifyIdentity.open('login');
+      }
+    });
+  }
+
+  if (window.netlifyIdentity) {
+    window.netlifyIdentity.on('init', function (user) {
+      if (user) {
+        hideGate();
+        mountBadge(user);
+      } else if (hasToken()) {
+        hideGate();
+      } else {
+        showGate('');
+      }
+    });
+
+    window.netlifyIdentity.on('login', function (user) {
+      hideGate();
+      mountBadge(user);
+      window.netlifyIdentity.close();
+    });
+
+    window.netlifyIdentity.on('close', function () {
+      const current = window.netlifyIdentity.currentUser();
+      if (current) {
+        hideGate();
+        mountBadge(current);
+      } else if (!hasToken()) {
+        showGate('');
+      }
+    });
+
+    window.netlifyIdentity.on('logout', function () {
+      showGate('');
+    });
+
+    window.netlifyIdentity.on('error', function (err) {
+      showGate(err && err.message ? err.message : 'El enlace venció o es inválido.');
+    });
+
+    const existingUser = window.netlifyIdentity.currentUser();
+    if (existingUser) {
+      hideGate();
+      mountBadge(existingUser);
+    } else if (!hasToken()) {
+      showGate('');
+    }
+  }
+})();
+</script>
 </body>
 </html>
